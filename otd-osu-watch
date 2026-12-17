@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+SERVICE="opentabletdriver"
+was_running=0
+
+while true; do
+  if pgrep -f '[o]su!\.exe' >/dev/null 2>&1; then
+    if [ "$was_running" -eq 0 ]; then
+      systemctl --user start "$SERVICE"
+      was_running=1
+    fi
+  else
+    if [ "$was_running" -eq 1 ]; then
+      systemctl --user stop "$SERVICE"
+      was_running=0
+    fi
+  fi
+  sleep 2
+done
